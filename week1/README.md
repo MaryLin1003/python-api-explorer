@@ -27,3 +27,31 @@
 - f-string 格式化
 - `round()` 控制精度
 - bool + `if` 判断
+
+## Ch02 · 条件与循环 —— `ch02_react_loop.py`
+
+### 今日学到咩
+- `for action in actions:` 逐个遍历列表
+- `while step < max_steps:` 条件成立先继续，配 `step += 1` 做计数器
+- `if / elif / else` 做多分支决定（ReAct 嘅 Thought / Action / Observation / Final Answer）
+- `break` 提早结束成个循环；`continue` 只跳过呢一轮
+- **falsy 概念**：空字符串 `""`、空列表 `[]`、`None`、`0` 喺 `if` 入面当 `False`，所以 `if not action:` 就系「检查系咪空」
+- **Python 由上到下逐行执行**：变量一定要「先定义、后使用」
+
+### 遇到咩错
+1. **`NameError: name 'max_steps' is not defined`**
+   `max_steps = 5` 写咗喺用佢嘅 `while` 之后，行到嗰度仲未定义
+2. **「为空才跳」点知系空？**
+   一开始写 `if i == 2` 系硬编码，唔算「检查为空」→ 要用 `if not action:` 先真正检查
+
+### 点样解决
+1. 将 `question` / `max_steps` 搬去文件最顶（使用之前）
+2. 用 `if not action:` 配合含空字符串嘅列表 `["思考", "", "查工具", "", "观察结果"]`
+
+### 核心知识点
+- `for` / `while` 循环
+- `if / elif / else`
+- `break` vs `continue`
+- falsy 值：`""`、`[]`、`None`、`0`
+- 计数器 + 上限 = 防死循环
+- 变量先定义后使用
